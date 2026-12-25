@@ -1,5 +1,5 @@
-
 from dataclasses import dataclass
+from zoneinfo import ZoneInfo
 
 from pydantic import ValidationError
 from sqlalchemy.orm import Session
@@ -9,7 +9,6 @@ from app.schemas.booking import BookingExtraction
 from app.services.booking_extraction import extract_booking_details
 from app.services.booking_service import create_interview_booking
 from app.services.chat_memory import ChatMessage
-
 
 BOOKING_SAVED_MESSAGE = (
     "Your interview request has been saved successfully."
@@ -195,7 +194,11 @@ async def process_booking_message(
         )
 
     # 7. Return a booking request confirmation.
-    scheduled_time = booking.scheduled_at.strftime(
+    local_scheduled_at = booking.scheduled_at.astimezone(
+        ZoneInfo(booking.timezone)
+    )
+
+    scheduled_time = local_scheduled_at.strftime(
         "%B %d, %Y at %I:%M %p"
     )
 

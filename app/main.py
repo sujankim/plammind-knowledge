@@ -1,16 +1,16 @@
+from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from typing import Annotated, AsyncIterator
+from typing import Annotated
 
 from fastapi import Depends, FastAPI
 from redis.asyncio import Redis
 from sqlalchemy import text
 
+from app.api.v1.endpoints.chat import router as chat_router
+from app.api.v1.endpoints.documents import router as documents_router
 from app.core.config import Settings, get_settings
 from app.db.redis import create_redis_client, get_redis
 from app.db.session import engine
-from app.api.v1.endpoints.documents import router as documents_router
-from app.api.v1.endpoints.chat import router as chat_router
-
 
 SettingsDependency = Annotated[Settings, Depends(get_settings)]
 RedisDependency = Annotated[Redis, Depends(get_redis)]

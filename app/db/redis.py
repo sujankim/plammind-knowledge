@@ -1,3 +1,5 @@
+from typing import cast
+
 from fastapi import Request
 from redis.asyncio import Redis
 
@@ -22,4 +24,4 @@ def create_redis_client() -> Redis:
 def get_redis(request: Request) -> Redis:
     """Retrieve the shared Redis client from application state."""
 
-    return request.app.state.redis
+    return cast(Redis, request.app.state.redis)

@@ -1,4 +1,3 @@
-import asyncio
 import logging
 from pathlib import Path
 from uuid import uuid4
@@ -14,7 +13,6 @@ from app.clients.pinecone_client import create_pinecone_client
 from app.core.config import get_settings
 from app.models.document import Document
 from app.services.text_extraction import extract_text
-
 
 logger = logging.getLogger(__name__)
 

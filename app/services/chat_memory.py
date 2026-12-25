@@ -3,7 +3,6 @@ from typing import Literal, TypedDict
 
 from redis.asyncio import Redis
 
-
 HISTORY_LIMIT = 10
 SESSION_TTL_SECONDS = 3600
 

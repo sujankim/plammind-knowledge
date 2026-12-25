@@ -7,7 +7,6 @@ from app.clients.gemini_client import (
 from app.clients.pinecone_client import create_pinecone_client
 from app.core.config import get_settings
 
-
 RETRIEVAL_TOP_K = 3
 
 

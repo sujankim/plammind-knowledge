@@ -5,7 +5,6 @@ from google.genai import types
 
 from app.core.config import get_settings
 
-
 EmbeddingTask = Literal[
     "RETRIEVAL_DOCUMENT",
     "RETRIEVAL_QUERY",

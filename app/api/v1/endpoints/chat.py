@@ -1,7 +1,7 @@
-
 import logging
-from typing import Annotated
+from typing import Annotated, Literal, cast
 from uuid import uuid4
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Depends, HTTPException
 from redis.asyncio import Redis
@@ -21,7 +21,7 @@ from app.services.chat_memory import (
     save_chat_message,
 )
 from app.services.rag_service import generate_rag_answer
-
+from app.services.retrieval import RetrievedChunk
 
 logger = logging.getLogger(__name__)
 
@@ -71,7 +71,7 @@ async def chat(
         if booking_result is not None:
             # 3. Handle the interview booking response.
             answer = booking_result.answer
-            retrieved_chunks = []
+            retrieved_chunks: list[RetrievedChunk] = []
 
             if booking_result.booking is not None:
                 booking = booking_result.booking
@@ -80,9 +80,14 @@ async def chat(
                     id=booking.id,
                     candidate_name=booking.candidate_name,
                     candidate_email=booking.candidate_email,
-                    scheduled_at=booking.scheduled_at,
+                    scheduled_at=booking.scheduled_at.astimezone(
+                        ZoneInfo(booking.timezone)
+                    ),
                     timezone=booking.timezone,
-                    status=booking.status,
+                    status=cast(
+                        Literal["REQUESTED", "CONFIRMED", "CANCELLED"],
+                        booking.status,
+                    ),
                 )
 
         else:

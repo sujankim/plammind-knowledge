@@ -1,9 +1,8 @@
+# Import models so their tables are registered.
+import app.models.booking
+import app.models.document  # noqa: F401
 from app.db.base import Base
 from app.db.session import engine
-
-# Import models so their tables are registered.
-from app.models.booking import InterviewBooking
-from app.models.document import Document
 
 
 def create_tables() -> None:

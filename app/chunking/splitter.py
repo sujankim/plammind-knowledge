@@ -1,6 +1,5 @@
 from typing import Literal
 
-
 ChunkingStrategy = Literal["fixed", "recursive"]
 
 DEFAULT_CHUNK_SIZE = 1000

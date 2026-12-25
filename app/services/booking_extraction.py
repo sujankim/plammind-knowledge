@@ -10,7 +10,6 @@ from app.core.config import get_settings
 from app.schemas.booking import BookingExtraction
 from app.services.chat_memory import ChatMessage
 
-
 logger = logging.getLogger(__name__)
 
 DEFAULT_TIMEZONE = "Asia/Kathmandu"

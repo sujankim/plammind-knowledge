@@ -1,5 +1,6 @@
+
 from pathlib import Path
-from typing import Annotated
+from typing import Annotated, Literal, cast
 
 from fastapi import (
     APIRouter,
@@ -18,7 +19,6 @@ from app.db.session import get_db
 from app.models.document import Document
 from app.schemas.document import DocumentIngestionResponse
 from app.services.document_ingestion import ingest_document
-
 
 router = APIRouter(prefix="/documents", tags=["Documents"])
 
@@ -75,9 +75,18 @@ async def upload_document(
         return DocumentIngestionResponse(
             document_id=document.id,
             filename=document.filename,
-            file_type=document.file_type,
-            status=document.status,
-            chunking_strategy=document.chunking_strategy,
+            file_type=cast(
+                Literal["pdf", "txt"],
+                document.file_type,
+            ),
+            status=cast(
+                Literal["PENDING", "PROCESSING", "COMPLETED", "FAILED"],
+                document.status,
+            ),
+            chunking_strategy=cast(
+                Literal["fixed", "recursive"],
+                document.chunking_strategy,
+            ),
             total_pages=document.total_pages,
             total_chunks=document.total_chunks,
             embedding_model=document.embedding_model,

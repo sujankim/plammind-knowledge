@@ -8,7 +8,6 @@ from sqlalchemy.orm import Session
 from app.models.booking import InterviewBooking
 from app.schemas.booking import BookingExtraction
 
-
 logger = logging.getLogger(__name__)
 
 DEFAULT_TIMEZONE = "Asia/Kathmandu"
@@ -38,13 +37,10 @@ def create_interview_booking(
     if not candidate_name:
         raise ValueError("Candidate name cannot be empty.")
 
-    if len(candidate_name) > 255:
+    if len(candidate_name) > 150:
         raise ValueError(
-            "Candidate name cannot exceed 255 characters."
+            "Candidate name cannot exceed 150 characters."
         )
-
-    if not candidate_name:
-        raise ValueError("Candidate name cannot be empty.")
 
     # 2. Validate and convert the date.
     try:

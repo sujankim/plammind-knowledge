@@ -8,7 +8,6 @@ from app.services.retrieval import (
     retrieve_relevant_chunks,
 )
 
-
 SYSTEM_INSTRUCTION = """
 You are a helpful document-based AI assistant.
 
