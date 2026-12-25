@@ -1,0 +1,33 @@
+Demo Organization - Employee Handbook
+
+IMPORTANT: This is fictional sample information created exclusively for testing the Palm Mind RAG assignment.
+
+1. Working Hours
+The standard working schedule is Monday to Friday, from 9:00 AM to 5:00 PM. Employees should communicate with their managers when they need a schedule adjustment.
+
+2. Annual Leave
+Employees in this example organization receive 20 days of annual leave per year. Leave requests should be submitted to the manager before the planned absence.
+
+3. Remote Work
+Employees may request remote work arrangements with prior approval from their team manager. Team meetings and important project discussions should still be attended.
+
+4. Recruitment
+Candidates applying for backend developer positions should demonstrate knowledge of Python, REST APIs, database concepts, programming fundamentals, and problem-solving skills.
+
+5. Interview Process
+The recruitment process may include an initial discussion, a technical interview, and a final meeting with the hiring team. Interview scheduling requests should include the candidate's name, email address, preferred date, and time.
+
+6. Professional Development
+Employees are encouraged to participate in technical training, review documentation, and continuously improve their programming skills.
+
+7. Security
+Employees should protect company credentials, avoid sharing confidential information, and use secure authentication practices.
+
+8. Equipment
+Employees should take reasonable care of assigned computers and development equipment and report technical problems to the appropriate support team.
+
+9. Communication
+Team members should communicate project progress, discuss blockers, and document important technical decisions.
+
+10. Onboarding
+New employees should receive an introduction to the development environment, coding practices, project documentation, and team responsibilities.
